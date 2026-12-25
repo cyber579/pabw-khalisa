@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REST API dan JSON - P26</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f6fa;
+            color: #333;
+        }
+
+        h1, h2 {
+            color: #253858;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,.08);
+        }
+
+        input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            margin: 7px 0 14px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 9px 15px;
+            margin: 4px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background: #3157a4;
+            color: white;
+        }
+
+        button:hover {
+            opacity: .85;
+        }
+
+        .delete {
+            background: #c0392b;
+        }
+
+        .edit {
+            background: #25845b;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            border-bottom: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #e9edf5;
+        }
+
+        #pesan, #pesanMood {
+            margin: 12px 0;
+            font-weight: bold;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .section-description {
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>REST API dan JSON</h1>
+    <p>PABW - Pertemuan 26</p>
+
+    <!-- AUTENTIKASI -->
+    <div class="card">
+        <h2>Autentikasi</h2>
+
+        <label for="token">API Token</label>
+        <input
+            type="password"
+            id="token"
+            placeholder="Masukkan token admin atau baca"
+        >
+
+        <p class="section-description">
+            Gunakan token baca untuk melihat data dan token admin
+            untuk menambah, mengubah, atau menghapus data mahasiswa.
+        </p>
+
+        <button onclick="ambilData()">Tampilkan Data Mahasiswa</button>
+        <button onclick="muatDataMood()">Tampilkan Data Mood</button>
+    </div>
+
+    <!-- FORM MAHASISWA -->
+    <div class="card">
+        <h2>Form Mahasiswa</h2>
+
+        <input type="hidden" id="id">
+
+        <label for="nama">Nama</label>
+        <input
+            type="text"
+            id="nama"
+            placeholder="Nama mahasiswa"
+        >
+
+        <label for="nim">NIM</label>
+        <input
+            type="text"
+            id="nim"
+            placeholder="8 digit NIM"
+        >
+
+        <label for="email">Email</label>
+        <input
+            type="email"
+            id="email"
+            placeholder="Alamat email"
+        >
+
+        <button onclick="simpanData()">Simpan Data</button>
+        <button onclick="resetForm()">Batal / Reset</button>
+    </div>
+
+    <!-- DAFTAR MAHASISWA -->
+    <div class="card">
+        <h2>Daftar Mahasiswa</h2>
+
+        <div id="pesan"></div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama</th>
+                        <th>NIM</th>
+                        <th>Email</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="daftarMahasiswa">
+                    <tr>
+                        <td colspan="5">Klik tombol Tampilkan Data Mahasiswa.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- DAFTAR MOOD MINDORA -->
+    <div class="card">
+        <h2>Data Mood Mindora</h2>
+
+        <p class="section-description">
+            Data mood diambil dari endpoint REST API MOOD pada proyek Mindora.
+        </p>
+
+        <button onclick="muatDataMood()">Muat Data Mood</button>
+
+        <div id="pesanMood"></div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama Mood</th>
+                        <th>Emoji</th>
+                        <th>Deskripsi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="daftarMood">
+                    <tr>
+                        <td colspan="4">Klik tombol Muat Data Mood.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
